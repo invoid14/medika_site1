@@ -2,6 +2,7 @@ services:
   - type: web
     name: medika-plus
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
     healthCheckPath: /
@@ -23,5 +24,6 @@ services:
 
 databases:
   - name: medika-plus-db
+    plan: free
     databaseName: medikaplus
     user: medikaplus
