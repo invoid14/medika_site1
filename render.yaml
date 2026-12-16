@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: medika-plus
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        fromDatabase:
+          name: medika-plus-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: RENDER
+        value: "true"
+
+databases:
+  - name: medika-plus-db
+    databaseName: medikaplus
+    user: medikaplus

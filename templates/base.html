@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Медика Плюс — частная клиника{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">+</span> Медика <b>Плюс</b></a>
+<nav><a href="{{ url_for('index') }}#doctors">Врачи</a><a href="{{ url_for('index') }}#booking">Запись</a>{% if session.get('patient_id') %}<a href="{{ url_for('patient_account') }}">Личный кабинет</a><form class="nav-logout" method="post" action="{{ url_for('patient_logout') }}"><button>Выйти</button></form>{% else %}<a href="{{ url_for('patient_login') }}">Войти</a><a href="{{ url_for('patient_register') }}">Регистрация</a>{% endif %}<a href="{{ url_for('admin_login') }}">Для персонала</a></nav></header>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="notices">{% for category, message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main>
+<footer><div><a class="brand light" href="{{ url_for('index') }}">✚ Медика Плюс</a><p>Забота о здоровье начинается с внимания.</p></div><div>Пн–Пт · 09:00–18:00<br>Демонстрационный проект</div></footer>
+</body></html>
